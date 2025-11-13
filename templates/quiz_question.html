@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-3">Question {{ q_index }} of {{ q_total }}</h3>
+
+<form method="post">{% csrf_token %}
+  <div class="card p-4 shadow-sm mb-3">
+    <p class="fw-bold">{{ question.text }}</p>
+
+    {% for choice in choices %}
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" name="choice"
+               id="choice{{ forloop.counter }}" value="{{ choice.id }}" required>
+        <label class="form-check-label" for="choice{{ forloop.counter }}">
+          {{ choice.text }}
+        </label>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="btn btn-primary">Next</button>
+</form>
+
+<!-- countdown timer -->
+<div class="mt-3">
+  <span id="timer" class="badge bg-danger fs-6">10</span> seconds remaining
+</div>
+
+<script>
+  let timeLeft = 60;
+  const timer = document.getElementById("timer");
+  const form = document.querySelector("form");
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timer.textContent = timeLeft;
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      form.submit(); // auto-submit when timer ends
+    }
+  }, 1000);
+</script>
+
+{% endblock %}

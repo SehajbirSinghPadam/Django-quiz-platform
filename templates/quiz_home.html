@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Choose Subject and Chapter</h2>
+
+<form method="get" class="mb-3">
+  <label>Select Subject:</label>
+  <select name="subject" class="form-select w-50 d-inline" onchange="this.form.submit()">
+    <option value="">-- Select --</option>
+    {% for s in subjects %}
+      <option value="{{ s.id }}" {% if selected_subject and s.id == selected_subject.id %}selected{% endif %}>
+        {{ s.name }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+{% if chapters %}
+  <form method="post" class="mb-3">{% csrf_token %}
+    <input type="hidden" name="subject" value="{{ selected_subject.id }}">
+    <label>Select Chapter:</label>
+    <select name="chapter" class="form-select w-50 d-inline" required>
+      {% for c in chapters %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-success ms-2">Start Quiz</button>
+  </form>
+{% endif %}
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+{% endblock %}
